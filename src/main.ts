@@ -1,0 +1,20 @@
+import { Logger } from '@nestjs/common';
+import { NestFactory } from '@nestjs/core';
+
+import { AppModule } from './app.module';
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+
+  await app.listen(process.env.PORT ?? 3000);
+}
+
+bootstrap()
+  .then(() => {
+    Logger.log(
+      `Application is running on: http://localhost:${process.env.PORT ?? 3000}`,
+    );
+  })
+  .catch((error) => {
+    Logger.error('Error starting the application', error);
+  });

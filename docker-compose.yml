@@ -1,0 +1,22 @@
+services:
+  app:
+    container_name: get-my-github-repos
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./src:/app/src
+      - ./test:/app/test
+    command: npm run start:docker
+    network_mode: host
+    env_file:
+      - ./.env
+    restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 512M

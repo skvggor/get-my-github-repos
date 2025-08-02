@@ -1,0 +1,10 @@
+FROM node:22-alpine
+
+WORKDIR /app
+
+COPY src test webpack-hmr.config.js nest-cli.json package*.json tsconfig*.json ./
+
+RUN npm install --ignore-scripts && \
+	mkdir -p dist && chown -R node:node /app
+
+USER node
